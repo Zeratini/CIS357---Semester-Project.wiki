@@ -492,5 +492,6 @@ My biggest helper in this project was the integrated Gemini, by which I was able
 Aside from that, the [Android Developer Wiki for Wear OS](https://developer.android.com/training/wearables) helped a ton. 
 I also used [Google's Material Design Icons](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:close:FILL@0;wght@400;GRAD@0;opsz@24&icon.size=24&icon.color=%23000000).
 Most links are already in the tutorial, but heres a [link to the sensors page again.](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion)
+Also, this is a link to a google doc with the main difficulties I had, as well as my development plan and dropped ideas: [Google Doc](https://docs.google.com/document/d/1Jn7giByKEuOAyPRFBLiQGenOIiFH2U0JYjYeF04vC0A/edit?usp=sharing) 
 
 Finally, this last link wasn't very helpful at all, but it can be a useful resource: [Wear OS Samples](https://github.com/android/wear-os-samples)
