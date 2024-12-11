@@ -482,6 +482,8 @@ fun checkDay() {
 In summary, sensors are a lot more finicky than expected and watches have very little functionality in regards to authentication. I started by making a basic counter, added sensors, refined the sensors, stored the value locally, included a popup to verify drinking, and some polish items such as vibration and a daily reset.
 Chances are that you could use different sensors, and perhaps get more accurate results, or if you have a way to export the constantly generated sensor values from a physical watch, you could model it better. Also, Android does have ways to do [authentication](https://developer.android.com/training/wearables/apps/auth-wear), [sync data from the phone to the watch](https://developer.android.com/training/wearables/data/sync), and even [let the app work in the background](https://developer.android.com/training/wearables/always-on), but with the limited time I had, I filled out what project requirements I could.
 
+![image](https://github.com/user-attachments/assets/4df2b007-4bd7-432a-a204-d68983a0987d)
+
 The Repo:
 https://github.com/Zeratini/CIS357---Semester-Project 
 
