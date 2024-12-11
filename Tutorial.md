@@ -1,7 +1,7 @@
 # Overview
 In this tutorial, I will go over how to work with WearOS, how it compares to basic Android development, how to replicate my project, and some of the difficulties I came across and how to fix them. To start, I chose to work with WearOS to make an app that I've wanted for a long time. Most of the health apps are fairly well automated and detect stuff by themselves, but I'm not sure if I drink enough water, so I'd like to be able to keep track of it. Unfortunately, one of the few widgets that does not have that automatic detection is the water tracker, and frankly I'm too lazy to do it manually all of the time. So the plan is to make a simple water tracker, but use some of the sensors to detect whenever you drink:
 
-[insert picture here]
+![MAR-1344-Wear-OS-Blog-Image-4](https://github.com/user-attachments/assets/e364a4e4-040e-4cb2-9573-0d19064b6777)
 
 # Getting Started
 Describe the software development environment, the reader will need on his/her machine to complete your tutorial, including things like IDE version, dependencies, and jump off links on where to download, install tutorials, etc.
@@ -11,7 +11,8 @@ Before we get into coding, we need to go over IDE and dependencies. First, the I
 ## 1. Basic app: Display and counter
 To start, open a new project in Android Studio. Then, select Wear OS from the side, and create an Empty Wear App. Choose the name wisely, because it's not very intuitive to alter it later. For the minimum SDK, choose API 31, as it is required later for the AlertDialog. Finally, the Build configuration languate should be Kotlin DSL. That's not really required, but it's easier to work with. Then, wait a little bit for the initial build to finish. 
 
-[picture of that goes here]
+![studio64_mjZdlaBAdp](https://github.com/user-attachments/assets/5213d0e7-b11a-4eee-ba79-eebe3d8d32b0)
+![studio64_h01lhKqFuf](https://github.com/user-attachments/assets/90475bba-6f0e-45f6-996b-48dbd94faff2)
 
 After the build is finished, you can start working with the code. It's easiest to start with a design and then build around it, so you have an idea of what you want or how things should work, so let's begin with the basic water amount counter. First, lets just focus on a value display and an increment and decrement button. Within MainActivity.kt, if we replace the internals of the Greeting() function with the following:
 
@@ -38,7 +39,7 @@ Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
 Then, we have two basic buttons, with no functionality and no contents, and an text box with a placeholder. Note that the "horizonal___" is to center all of the items, and the colors are based on the device's theme, which significantly reduces our work. However, that's really boring, so the next step is to spice it up a little bit with some images. Of course, images are not very straight forward here. You can't just paste them in like with most other things. First, we want to choose our [material design icons](https://fonts.google.com/icons). I went with 'full_water', 'add', and 'remove'. Size and color for these do not really matter at this point for the icons, just know that if you choose a really small icon and then draw it larger later, there might be some resolution issues. Choose whatever icons you like, and download the **SVG** version of the file. Then, navigate back to Android Studio and right click on 'res', select 'New>', and select 'Vector Asset'. 
 
-[picture of that goes here]
+![dvWw1xUvI1](https://github.com/user-attachments/assets/d083663d-fb5a-4ca9-b2cf-2877d43e99be)
 
 Then, select 'Local file (SVG, PSD)', and navigate to the location of the file under the 'Path: ' section. Finally, rename it whatever you want and click 'Next' and 'Finish', and now your image is available for use. By using variations of the following code, we can add our icons:
 
@@ -50,6 +51,9 @@ Image(
     colorFilter = ColorFilter.tint(color = MaterialTheme.colors.primary) // Color the image. This is why the color at the initial download doesn't really matter.
 )
 ```
+
+Your end product here should look something like this:
+![studio64_WoOCIEtnpC](https://github.com/user-attachments/assets/862560aa-5341-44d4-8f97-fc87d7fcee2d)
 
 It is at this point that we should develop the basic ViewModel to handle operations, such as tracking the water number or adding to it. So, create a new Kotlin Class, and name it something like 'WaterViewModel'. A basic ViewModel usually has the following skeleton:
 
@@ -425,6 +429,9 @@ if (finishedDrinking == true) {
     ShowConfirmationDialog(context = LocalContext.current, vm = vm)
 }
 ```
+
+![image](https://github.com/user-attachments/assets/580777f8-fcd6-47fb-a3d2-afff62e432a3)
+
 
 ## 6. Vibration to notify of dialog
 Just for the fun factor and to polish up the app, we want the watch to vibrate when the dialog box appears, so the user knows it detected a drinking. Similarly to the AlertDialog, this mainly had deprecated code on the internet, but the modern usage is fairly similar to the sensors. You need a vibrator manager and a vibrator:
