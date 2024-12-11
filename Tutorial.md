@@ -1,8 +1,6 @@
 # Overview
 In this tutorial, I will go over how to work with WearOS, how it compares to basic Android development, how to replicate my project, and some of the difficulties I came across and how to fix them. To start, I chose to work with WearOS to make an app that I've wanted for a long time. Most of the health apps are fairly well automated and detect stuff by themselves, but I'm not sure if I drink enough water, so I'd like to be able to keep track of it. Unfortunately, one of the few widgets that does not have that automatic detection is the water tracker, and frankly I'm too lazy to do it manually all of the time. So the plan is to make a simple water tracker, but use some of the sensors to detect whenever you drink:
 
-![MAR-1344-Wear-OS-Blog-Image-4](https://github.com/user-attachments/assets/e364a4e4-040e-4cb2-9573-0d19064b6777)
-
 # Getting Started
 Describe the software development environment, the reader will need on his/her machine to complete your tutorial, including things like IDE version, dependencies, and jump off links on where to download, install tutorials, etc.
 Before we get into coding, we need to go over IDE and dependencies. First, the IDE you need is [Android Studio](https://developer.android.com/studio). The version does not really matter, since it's most backwards compatible, so it's safest to just use the most recent version. Beyond that, I didn't really use any special, external libraries. I did make use of the experimental Material3, but that can be auto-detected by Android Studio and implemented. Using some external libraries can get really difficult due to the limitations of the program being performed on a watch, so I limited it as much as I could. I'll get more into the reasons why I skipped authentication and firebase/database usage later, but the main reason is that authentication via google on a watch is significantly more difficult, due to the small size, and differences between Google and Samsung and other WearOS users (which makes firebase harder).
@@ -53,6 +51,7 @@ Image(
 ```
 
 Your end product here should look something like this:
+
 ![studio64_WoOCIEtnpC](https://github.com/user-attachments/assets/862560aa-5341-44d4-8f97-fc87d7fcee2d)
 
 It is at this point that we should develop the basic ViewModel to handle operations, such as tracking the water number or adding to it. So, create a new Kotlin Class, and name it something like 'WaterViewModel'. A basic ViewModel usually has the following skeleton:
